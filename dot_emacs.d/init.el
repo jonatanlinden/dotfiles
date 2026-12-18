@@ -1164,12 +1164,6 @@ otherwise insert the char literally (closing the unbalanced list)."
   (keymap-set c++-ts-mode-map "<remap> <kill-sexp>" #'sp-kill-hybrid-sexp)
   (keymap-set c++-ts-mode-map "C-M-TAB" #'clang-format-region))
 
-(use-package clang-format
-  :ensure t
-  :init
-  (setq clang-format-style '"file")
-  (setq clang-format-fallback-style '"LLVM"))
-
 (use-package modern-cpp-font-lock
   :ensure t
   :hook (c++-mode . modern-c++-font-lock-mode))
@@ -1191,12 +1185,11 @@ otherwise insert the char literally (closing the unbalanced list)."
     (setq sp-escape-quotes-after-insert nil)
     (make-local-variable 'sp-escape-quotes-after-insert)))
 
-
 (use-package clang-format
   :ensure t
   :custom
   (clang-format-style "file")
-  (clang-format-fallback-style "Google")
+  (clang-format-fallback-style "LLVM")
   :after cc-mode
   :commands (clang-format-buffer clang-format-defun)
   :bind* (:map c++-mode-map
@@ -1453,6 +1446,15 @@ otherwise insert the char literally (closing the unbalanced list)."
   :ensure nil
   :load-path "lisp"
   :after magit)
+
+;; Answers Magit's metadata git calls from a libgit2 helper process, see
+;; ~/emacs-magit-libgit2.  Verify mode: git still runs; set to t once
+;; M-x jl/magit-git-helper-report shows 0 mismatches.
+(use-package jl-magit-git-helper
+  :ensure nil
+  :load-path "lisp"
+  :after magit
+  :custom (jl/magit-git-helper-mode t))
 
 ;; M-x jl/magit-resolve-submodule-conflict: resolve a submodule pointer
 ;; conflict (e.g. t2-sandbox/base in a rebase) by staging a branch tip.
